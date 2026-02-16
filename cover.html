@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马道</title>
+    <style>
+        .background{
+            width: 85vw; /* 宽度用vw，占屏幕宽度85%，比固定px更适配 */
+            max-width: 420px; /* 大屏手机宽度不超420px，避免太宽 */
+            min-width: 300px; /* 小屏手机宽度不低于300px，避免太窄 */
+            height: 80vh; /* 高度优先用vh，占屏幕高度80%，贴合手机屏幕 */
+            max-height: 700px; /* 大屏手机高度不超700px，避免过长 */
+            min-height: 500px; /* 小屏手机高度不低于500px，保证内容完整 */
+            background: linear-gradient(135deg, #e62e2e, #c71515);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(200, 20, 20, 0.2);
+            overflow: hidden;
+        }
+        .jump-btn{
+            position: absolute;
+            left: 50%;
+            top: calc(100%+15px);
+        }
+    </style>
+</head>
+<body>
+    <div >
+        <img src="./image.png" class="background">
+    </div>
+
+<!-- 按钮 -->
+    <div>
+        <!-- 自定义样式按钮 -->
+    <button class="jump-btn" onclick="handleClick()">马年快乐</button>
+    <!-- 显示点击次数 -->
+    <div class="click-count">累计点击次数：<span id="countNum">0</span></div>
+
+    <script>
+        // 1. 初始化计数：优先从本地存储读取，没有则设为0
+        let clickCount = localStorage.getItem('redPacketClick') || 0;
+        // 显示初始计数
+        document.getElementById('countNum').innerText = clickCount;
+
+        // 2. 按钮点击事件：计数+跳转
+        function handleClick() {
+            // 计数+1
+            clickCount++;
+            // 更新本地存储（同一设备持久化）
+            localStorage.setItem('redPacketClick', clickCount);
+            // 更新页面显示
+            document.getElementById('countNum').innerText = clickCount;
+            // 跳转页面（替换成你的目标地址）
+            window.location.href = "wishes.html";
+        }
+    </script>
+    </div>
+
+</body>
+</html>
